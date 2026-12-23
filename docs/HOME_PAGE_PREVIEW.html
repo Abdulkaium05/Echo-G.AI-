@@ -1,0 +1,189 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Echo Message - Home Page Preview</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        body { font-family: 'Inter', sans-serif; }
+        .bg-premium-gradient {
+            background: linear-gradient(135deg, rgba(0, 163, 255, 0.1), rgba(0, 163, 255, 0.05));
+        }
+        .chat-bubble-sent {
+            background-color: #00A3FF;
+            color: white;
+            border-radius: 12px 12px 0 12px;
+        }
+        .chat-bubble-received {
+            background-color: #f1f5f9;
+            color: #1e293b;
+            border-radius: 12px 12px 12px 0;
+        }
+    </style>
+</head>
+<body class="bg-white text-slate-900 h-screen flex flex-col md:flex-row overflow-hidden">
+
+    <!-- Desktop Sidebar -->
+    <aside class="hidden md:flex flex-col w-80 border-r bg-slate-50 shrink-0">
+        <!-- Sidebar Header -->
+        <div class="flex items-center justify-between p-4 border-b bg-white">
+            <div class="flex items-center gap-2">
+                <svg width="32" height="32" viewBox="0 0 24 24" fill="none" class="text-blue-500">
+                    <path d='M3 .858h14a3 3 0 0 1 3 3v8a3 3 0 0 1-3 3h-6.958l-6.444 4.808A1 1 0 0 1 2 18.864v-4.006a2 2 0 0 1-2-2v-9a3 3 0 0 1 3-3zm10 9a2 2 0 1 0 0-4 2 2 0 0 0 0 4zm-6 0a2 2 0 1 0 0-4 2 2 0 0 0 0 4z' fill="currentColor"/>
+                </svg>
+                <span class="font-bold text-xl tracking-tight">ECHO</span>
+            </div>
+            <div class="flex items-center gap-2">
+                <button class="p-2 text-slate-500 hover:bg-slate-100 rounded-full transition-colors relative">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"/></svg>
+                    <span class="absolute top-1 right-1 w-2 h-2 bg-blue-500 rounded-full border-2 border-white"></span>
+                </button>
+                <div class="w-8 h-8 rounded-full bg-blue-100 border-2 border-blue-500 flex items-center justify-center text-blue-700 font-bold text-xs cursor-pointer">AK</div>
+            </div>
+        </div>
+
+        <!-- Search -->
+        <div class="p-4">
+            <div class="relative">
+                <svg class="absolute left-3 top-1/2 -translate-y-1/2 text-slate-400" width="16" height="16" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"></path></svg>
+                <input type="text" placeholder="Search chats..." class="w-full pl-10 pr-4 py-2 bg-white border border-slate-200 rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-blue-500/20">
+            </div>
+        </div>
+
+        <!-- Chat List -->
+        <div class="flex-1 overflow-y-auto">
+            <!-- Chat Item: Bot -->
+            <div class="flex items-center gap-3 p-3 bg-blue-50 border-l-4 border-blue-500 cursor-pointer">
+                <div class="relative">
+                    <div class="w-12 h-12 rounded-full bg-white border border-blue-200 flex items-center justify-center">
+                        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#00A3FF" stroke-width="2"><path d="M22 4s-.7 2.1-2 3.4c1.6 10-8 16-18 7 1 2.2 3.8 4.4 6.5 4.3 1.5-.1 2.7-1.1 3.5-2.2-1.3-.1-2.8-.8-3.5-2.2.8.1 1.5.1 2.2.1 1.2 0 2.3-.4 3.2-1.1-1.2-.2-2.5-1-3.2-2.6.4.1.8.1 1.2.1.9 0 1.7-.2 2.4-.7-1.1-.2-2.1-1.1-2.4-2.4.3.1.7.1 1 .1.7 0 1.4-.1 2.1-.4-1.3-.3-2.4-1.4-2.4-2.8s.2-2.8 1.1-3.8c0 0 4.5 5.6 10.5 5.9z"/></svg>
+                    </div>
+                </div>
+                <div class="flex-1 min-w-0">
+                    <div class="flex justify-between items-center mb-0.5">
+                        <span class="font-semibold text-sm truncate">Blue Bird (AI)</span>
+                        <span class="text-[10px] text-slate-400">Just now</span>
+                    </div>
+                    <p class="text-xs text-blue-600 truncate font-medium">How can I help you today?</p>
+                </div>
+            </div>
+
+            <!-- Chat Item: Verified User -->
+            <div class="flex items-center gap-3 p-3 hover:bg-slate-100 cursor-pointer transition-colors">
+                <div class="relative">
+                    <img src="https://picsum.photos/seed/user1/100" class="w-12 h-12 rounded-full border-2 border-slate-200" alt="Avatar">
+                    <span class="absolute bottom-0 right-0 w-3 h-3 bg-green-500 rounded-full border-2 border-white"></span>
+                </div>
+                <div class="flex-1 min-w-0">
+                    <div class="flex justify-between items-center mb-0.5">
+                        <div class="flex items-center gap-1 min-w-0">
+                            <span class="font-semibold text-sm truncate">Abdul-Kaium</span>
+                            <svg class="text-blue-500 w-3.5 h-3.5" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-2 15l-5-5 1.41-1.41L10 14.17l7.59-7.59L19 8l-9 9z"/></svg>
+                        </div>
+                        <span class="text-[10px] text-slate-400">10:45 AM</span>
+                    </div>
+                    <p class="text-xs text-slate-500 truncate">Check out the new update!</p>
+                </div>
+            </div>
+
+             <!-- More items... -->
+             <div class="flex items-center gap-3 p-3 hover:bg-slate-100 cursor-pointer transition-colors">
+                <div class="relative">
+                    <img src="https://picsum.photos/seed/user2/100" class="w-12 h-12 rounded-full border-2 border-slate-200" alt="Avatar">
+                </div>
+                <div class="flex-1 min-w-0">
+                    <div class="flex justify-between items-center mb-0.5">
+                        <span class="font-semibold text-sm truncate">John Doe</span>
+                        <span class="text-[10px] text-slate-400">Yesterday</span>
+                    </div>
+                    <p class="text-xs text-slate-500 truncate">You: Talk to you later!</p>
+                </div>
+            </div>
+        </div>
+    </aside>
+
+    <!-- Main Content Area -->
+    <main class="flex-1 flex flex-col bg-white">
+        <!-- Chat Header -->
+        <header class="flex items-center justify-between p-3 border-b bg-slate-50/50 backdrop-blur-sm sticky top-0 z-10 shrink-0">
+            <div class="flex items-center gap-3 min-w-0">
+                <div class="relative cursor-pointer">
+                    <div class="w-10 h-10 rounded-full bg-white border-2 border-blue-500 flex items-center justify-center">
+                        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#00A3FF" stroke-width="2"><path d="M22 4s-.7 2.1-2 3.4c1.6 10-8 16-18 7 1 2.2 3.8 4.4 6.5 4.3 1.5-.1 2.7-1.1 3.5-2.2-1.3-.1-2.8-.8-3.5-2.2.8.1 1.5.1 2.2.1 1.2 0 2.3-.4 3.2-1.1-1.2-.2-2.5-1-3.2-2.6.4.1.8.1 1.2.1.9 0 1.7-.2 2.4-.7-1.1-.2-2.1-1.1-2.4-2.4.3.1.7.1 1 .1.7 0 1.4-.1 2.1-.4-1.3-.3-2.4-1.4-2.4-2.8s.2-2.8 1.1-3.8c0 0 4.5 5.6 10.5 5.9z"/></svg>
+                    </div>
+                </div>
+                <div class="min-w-0">
+                    <h2 class="font-semibold text-sm truncate">Blue Bird (AI Assistant)</h2>
+                    <p class="text-[10px] text-green-600 font-medium">Online</p>
+                </div>
+            </div>
+            <div class="flex items-center gap-1">
+                <button class="p-2 text-slate-400 hover:bg-slate-100 rounded-full transition-colors"><svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.79 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg></button>
+                <button class="p-2 text-slate-400 hover:bg-slate-100 rounded-full transition-colors"><svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m22 8-6 4 6 4V8Z"/><rect width="14" height="12" x="2" y="6" rx="2" ry="2"/></svg></button>
+                <button class="p-2 text-slate-400 hover:bg-slate-100 rounded-full transition-colors"><svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="1"/><circle cx="12" cy="5" r="1"/><circle cx="12" cy="19" r="1"/></svg></button>
+            </div>
+        </header>
+
+        <!-- Messages Area -->
+        <div class="flex-1 overflow-y-auto p-4 space-y-4">
+            <!-- Received Message -->
+            <div class="flex justify-start">
+                <div class="max-w-[80%] p-3 chat-bubble-received shadow-sm">
+                    <p class="text-sm">Hello! Welcome to Echo Message. I'm your AI companion. How can I help you explore the app today?</p>
+                    <span class="text-[9px] text-slate-400 block text-right mt-1">10:00 AM</span>
+                </div>
+            </div>
+
+            <!-- Sent Message -->
+            <div class="flex justify-end">
+                <div class="max-w-[80%] p-3 chat-bubble-sent shadow-md">
+                    <p class="text-sm">Hi! Can you tell me more about the VIP membership?</p>
+                    <span class="text-[9px] text-blue-100 block text-right mt-1">10:01 AM</span>
+                </div>
+            </div>
+
+            <!-- Bot Response with Image -->
+            <div class="flex justify-start">
+                <div class="max-w-[80%] p-3 chat-bubble-received shadow-sm">
+                    <p class="text-sm">Of course! VIP members get an exclusive crown badge, unique themes, and more. Here is a preview of the badge:</p>
+                    <div class="mt-2 rounded-lg overflow-hidden border border-slate-200">
+                        <img src="https://picsum.photos/seed/vip/400/200" alt="VIP Badge" class="w-full h-auto">
+                    </div>
+                    <span class="text-[9px] text-slate-400 block text-right mt-1">10:02 AM</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- Input Area -->
+        <footer class="p-3 border-t bg-slate-50">
+            <div class="flex items-center gap-2 max-w-4xl mx-auto">
+                <button class="p-2 text-slate-400 hover:text-blue-500 transition-colors"><svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m21.44 11.05-9.19 9.19a6 6 0 0 1-8.49-8.49l8.57-8.57A4 4 0 1 1 18 8.84l-8.59 8.57a2 2 0 0 1-2.83-2.83l8.49-8.48"/></svg></button>
+                <input type="text" placeholder="Type a message..." class="flex-1 bg-white border border-slate-200 rounded-full px-4 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500/20 shadow-sm">
+                <button class="p-2.5 bg-blue-500 text-white rounded-full hover:bg-blue-600 transition-all shadow-md active:scale-95">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="m22 2-7 20-4-9-9-4Z"/><path d="M22 2 11 13"/></svg>
+                </button>
+            </div>
+        </footer>
+    </main>
+
+    <!-- Mobile Navigation (Visible only on small screens) -->
+    <nav class="md:hidden flex border-t bg-white sticky bottom-0 z-10 shrink-0">
+        <a href="#" class="flex-1 flex flex-col items-center justify-center py-2 text-blue-500">
+            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+            <span class="text-[10px] mt-0.5">Chats</span>
+        </a>
+        <a href="#" class="flex-1 flex flex-col items-center justify-center py-2 text-slate-400">
+            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2a10 10 0 1 0 10 10H12V2z"/><path d="M12 12L2.1 12.3"/><path d="M12 12l9.8 3.4"/><path d="M12 12l-5.2 8.5"/></svg>
+            <span class="text-[10px] mt-0.5">Explore</span>
+        </a>
+        <a href="#" class="flex-1 flex flex-col items-center justify-center py-2 text-slate-400">
+            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+            <span class="text-[10px] mt-0.5">Profile</span>
+        </a>
+    </nav>
+
+</body>
+</html>

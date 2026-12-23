@@ -1,11 +1,35 @@
-<div align="center">
+# Echo Message - Deployment Guide
 
-<img width="1200" height="475" alt="GHBanner" src="https://github.com/user-attachments/assets/0aa67016-6eaf-458a-adb2-6e31a0763ed6" />
+This is a modern messaging application built with Next.js 15, Firebase, and Genkit AI.
 
-  <h1>Built with AI Studio</h2>
+## How to Host on Vercel
 
-  <p>The fastest path from prompt to production with Gemini.</p>
+To host this application on Vercel, follow these steps:
 
-  <a href="https://aistudio.google.com/apps">Start building</a>
+### 1. Environment Variables
+You must add the following environment variables in your Vercel Project Settings (Settings > Environment Variables):
 
-</div>
+| Variable Name | Description |
+|---------------|-------------|
+| `GEMINI_API_KEY` | Your Gemini API key from [Google AI Studio](https://aistudio.google.com/app/apikey). |
+| `FCM_SERVER_KEY` | (Optional) Firebase Cloud Messaging Server Key for push notifications. |
+| `NEXT_PUBLIC_VAPID_KEY` | (Optional) Public VAPID key for web push notifications found in Firebase Console > Project Settings > Cloud Messaging. |
+
+### 2. Firebase Configuration
+The Firebase client-side configuration is already included in `src/firebase/config.ts`. Ensure your Firebase project's **Authentication** (Email/Password) and **Firestore** are enabled.
+
+### 3. Deployment Steps
+1. Push your code to a GitHub, GitLab, or Bitbucket repository.
+2. Connect your repository to Vercel.
+3. Add the environment variables listed above.
+4. Click **Deploy**.
+
+## Tech Stack
+- **Framework:** Next.js 15 (App Router)
+- **Styling:** Tailwind CSS + ShadCN UI
+- **Backend:** Firebase (Auth, Firestore, Storage)
+- **AI Engine:** Genkit + Google Gemini 1.5 Flash
+- **Icons:** Lucide React
+
+## Support
+Created and maintained by **Abdul-Kaium**.
